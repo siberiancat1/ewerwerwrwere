@@ -168,8 +168,4 @@ Frontend будет доступен на `http://localhost:3000`
 7. **Поиск** — клиенты ищутся по ФИО или телефону (partial match)
 8. **Мягкое удаление** — клиенты удаляются каскадно вместе с абонементами и посещениями (CASCADE DELETE)
 
-## 📧 Контакты
 
-- chaevelevi@mail.com
-- dxproha@gmail.com
-- mkaz@mail.ru
