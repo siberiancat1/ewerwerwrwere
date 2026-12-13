@@ -1,5 +1,33 @@
+# Dependencies
 node_modules/
-.next/
+backend/GymManagement.API/bin/
+backend/GymManagement.API/obj/
+backend/GymManagement.Tests/bin/
+backend/GymManagement.Tests/obj/
+
+# Build output
 dist/
-build/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
 *.log
+npm-debug.log*
+
+# Docker volumes
+postgres_data/
+.next/
+build/

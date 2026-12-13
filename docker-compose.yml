@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: gym_postgres
+    environment:
+      POSTGRES_DB: gym_management
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - gym_network
+
+  backend:
+    build:
+      context: ./backend/GymManagement.API
+      dockerfile: Dockerfile
+    container_name: gym_backend
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5000
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=gym_management;Username=postgres;Password=postgres
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres
+    networks:
+      - gym_network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: gym_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - gym_network
+
+volumes:
+  postgres_data:
+
+networks:
+  gym_network:
+    driver: bridge
